@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTRE — Your Time, Your Turn.</title>
+  <!-- Inline SVG Favicon: Finalized Minimalist ANTRE Logo -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E7A7A'/%3E%3Cpath d='M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28.5 34.5 L34.5 34.5 L34.5 40.5' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 13 L38 22' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M44.5 35 L50 47.5' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              deep: '#0E7A7A',
+              brand: '#0D9488',
+              light: '#14B8A6',
+              dark: '#0A5E5E',
+            },
+            mint: {
+              soft: '#F0FAF8',
+              aqua: '#D1F2ED',
+              badge: '#D1F2ED',
+            },
+            blush: {
+              soft: '#FDF0F3',
+              mist: '#F8C3CD',
+            },
+            charcoal: {
+              DEFAULT: '#1F2929',
+              muted: '#334141',
+              light: '#5C6B6B',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(15, 118, 110, 0.12)',
+            card: '0 10px 30px -10px rgba(15, 118, 110, 0.08)',
+            phone: '0 30px 60px -15px rgba(17, 94, 89, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background-color: #fafdfc;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Soft ambient gradients matching ANTRE visual direction */
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(209, 242, 237, 0.92) 0%, rgba(240, 250, 248, 0) 48%),
+        radial-gradient(circle at 86% 20%, rgba(248, 195, 205, 0.72) 0%, rgba(253, 240, 243, 0) 46%),
+        radial-gradient(circle at 68% 82%, rgba(209, 242, 237, 0.85) 0%, rgba(250, 253, 252, 0) 50%),
+        linear-gradient(135deg, #f4fcfb 0%, #fdf5f7 55%, #fafdfc 100%);
+    }
+
+    .blush-mint-section {
+      background:
+        radial-gradient(circle at 8% 20%, rgba(248, 195, 205, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 92% 75%, rgba(209, 242, 237, 0.75) 0%, transparent 48%),
+        #fafdfc;
+    }
+
+    .fast-track-bg {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(248, 195, 205, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 10% 85%, rgba(209, 242, 237, 0.45) 0%, transparent 50%),
+        linear-gradient(135deg, #0e7a7a 0%, #0a5e5e 100%);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Subtle floating animations for decorative starbursts */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(-6deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 7s ease-in-out infinite;
+    }
+
+    /* ========================================================= */
+    /* 3D TITANIUM SMARTPHONE & AUTO-MOTION HERO ANIMATIONS      */
+    /* ========================================================= */
+    .hero-perspective {
+      perspective: 1400px;
+    }
+
+    .phone-3d-stage {
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: heroPhoneEnter 1s cubic-bezier(0.22, 1, 0.36, 1) both,
+                 heroPhoneOrbit 8.5s ease-in-out 1s infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phone-3d-stage.is-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes heroPhoneEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.92) rotateX(10deg) rotateY(-12deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(2deg) rotateY(-5deg);
+      }
+    }
+
+    @keyframes heroPhoneOrbit {
+      0%, 100% {
+        transform: translateY(0px) rotateX(2deg) rotateY(-5deg);
+      }
+      25% {
+        transform: translateY(-9px) rotateX(3.5deg) rotateY(3deg);
+      }
+      50% {
+        transform: translateY(-14px) rotateX(0.5deg) rotateY(6deg);
+      }
+      75% {
+        transform: translateY(-6px) rotateX(3deg) rotateY(-2deg);
+      }
+    }
+
+    .titanium-frame {
+      background: linear-gradient(145deg, #4b5563 0%, #1f2937 28%, #0f172a 55%, #374151 82%, #111827 100%);
+      box-shadow:
+        0 35px 70px -18px rgba(14, 122, 122, 0.28),
+        0 18px 36px -12px rgba(31, 41, 41, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .contact-shadow {
+      background: radial-gradient(ellipse at center, rgba(14, 122, 122, 0.28) 0%, rgba(31, 41, 41, 0.14) 40%, transparent 72%);
+      animation: shadowBreathe 8.5s ease-in-out infinite;
+    }
+
+    .contact-shadow.is-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(0.88); opacity: 0.48; }
+    }
+
+    /* Ambient floating glassmorphic chips */
+    .chip-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 32px -10px rgba(14, 122, 122, 0.18);
+    }
+
+    @keyframes chipDriftA {
+      0%, 100% { transform: translate3d(0, 0, 40px); }
+      50% { transform: translate3d(0, -10px, 40px); }
+    }
+    @keyframes chipDriftB {
+      0%, 100% { transform: translate3d(0, 0, 45px); }
+      50% { transform: translate3d(6px, 9px, 45px); }
+    }
+    @keyframes chipDriftC {
+      0%, 100% { transform: translate3d(0, 0, 35px); }
+      50% { transform: translate3d(-5px, -8px, 35px); }
+    }
+
+    .chip-drift-a { animation: chipDriftA 5.8s ease-in-out infinite; }
+    .chip-drift-b { animation: chipDriftB 6.6s ease-in-out infinite; }
+    .chip-drift-c { animation: chipDriftC 7.2s ease-in-out infinite; }
+
+    .is-paused .chip-drift-a,
+    .is-paused .chip-drift-b,
+    .is-paused .chip-drift-c {
+      animation-play-state: paused;
+    }
+
+    /* Auto-playing phone screen transitions */
+    .stage-spring {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.45s ease,
+                  border-color 0.45s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .phone-3d-stage,
+      .contact-shadow,
+      .chip-drift-a,
+      .chip-drift-b,
+      .chip-drift-c,
+      .animate-float-slow,
+      .animate-float-reverse {
+        animation: none !important;
+      }
+      .stage-spring {
+        transition: none !important;
+      }
+      .qr-laser-line {
+        animation: none !important;
+      }
+    }
+
+    /* QR Scanner laser animation (GPU-composited translateY) */
+    @keyframes qrLaserSweep {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(156px); opacity: 1; }
+    }
+    .qr-laser-line {
+      animation: qrLaserSweep 2.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint-badge selection:text-teal-dark">
+
+  <!-- ========================================================= -->
+  <!-- A. STICKY NAVIGATION BAR                                  -->
+  <!-- ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 glass-nav border-b border-teal-deep/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- ANTRE Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group" aria-label="ANTRE Home">
+        <span class="w-10 h-10 rounded-xl bg-teal-deep flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Finalized ANTRE Minimalist SVG Monogram -->
+          <svg class="w-7 h-7 text-white" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="font-display font-extrabold text-2xl tracking-tight text-teal-deep">ANTRE</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal-muted">
+        <a href="#home" class="hover:text-teal-deep transition-colors">Home</a>
+        <a href="#about" class="hover:text-teal-deep transition-colors">About Us</a>
+        <a href="#features" class="hover:text-teal-deep transition-colors">Features</a>
+        <a href="#live-app" class="hover:text-teal-deep transition-colors font-semibold text-teal-deep">Live App</a>
+        <a href="#how-it-works" class="hover:text-teal-deep transition-colors">How It Works</a>
+        <a href="#impact" class="hover:text-teal-deep transition-colors">Impact</a>
+        <a href="#contact" class="hover:text-teal-deep transition-colors">Contact Us</a>
+      </nav>
+
+      <!-- Desktop CTA Button -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a
+          href="#live-app"
+          class="px-6 py-2.5 rounded-full bg-teal-deep text-white text-sm font-semibold shadow-card hover:bg-teal-dark hover:-translate-y-0.5 transition-all"
+        >
+          Get Started
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="lg:hidden p-2.5 rounded-xl text-teal-deep hover:bg-mint-aqua transition-colors"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-teal-deep/10 px-5 pt-2 pb-6 shadow-lg">
+      <nav class="flex flex-col space-y-2 text-base font-medium text-charcoal-muted">
+        <a href="#home" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-mint-soft hover:text-teal-deep">Home</a>
+        <a href="#about" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-mint-soft hover:text-teal-deep">About Us</a>
+        <a href="#features" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-mint-soft hover:text-teal-deep">Features</a>
+        <a href="#live-app" class="mobile-link px-3 py-2.5 rounded-xl bg-mint-soft text-teal-deep font-semibold">Live App</a>
+        <a href="#how-it-works" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-mint-soft hover:text-teal-deep">How It Works</a>
+        <a href="#impact" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-mint-soft hover:text-teal-deep">Impact</a>
+        <a href="#contact" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-mint-soft hover:text-teal-deep">Contact Us</a>
+        <a
+          href="#live-app"
+          class="mobile-link mt-2 text-center px-6 py-3 rounded-full bg-teal-deep text-white font-semibold hover:bg-teal-dark"
+        >
+          Get Started
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- B. HERO SECTION (HOME)                                    -->
+    <!-- ========================================================= -->
+    <section id="home" class="hero-gradient pt-32 pb-20 lg:pt-40 lg:pb-28 relative overflow-hidden">
+      <!-- Subtle Decorative Floating Starbursts -->
+      <div class="pointer-events-none absolute top-28 right-[8%] text-mint-badge/90 animate-float-slow hidden sm:block">
+        <svg class="w-24 h-24" viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 0l10 30 30-10-10 30 20 20-30 5-5 25-20-20-30 5 15-25-10-30 30 10z" />
+        </svg>
+      </div>
+      <div class="pointer-events-none absolute bottom-16 left-[5%] text-blush-mist/80 animate-float-reverse hidden sm:block">
+        <svg class="w-20 h-20" viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="50" cy="50" r="44" />
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <!-- Eyebrow Pill Badge with Minimalist ANTRE SVG Logo Mark -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-teal-deep/15 shadow-sm backdrop-blur-sm">
+            <svg class="w-5 h-5 text-teal-deep shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M33 13 L38 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+            </svg>
+            <span class="text-xs sm:text-sm font-semibold text-teal-deep tracking-wide">ANTRE · Digital Queue Platform</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-charcoal leading-[1.08]">
+            YOUR TIME,<br />
+            <span class="text-teal-deep">YOUR TURN.</span>
+          </h1>
+
+          <p class="font-display font-semibold text-xl sm:text-2xl text-teal-brand">
+            Stop Waiting. Start Living.
+          </p>
+
+          <p class="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-xl">
+            Book your queue digitally, track your position in real time, and get notified when your turn is approaching.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-4">
+            <a
+              href="#live-app"
+              class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-teal-deep text-white font-semibold text-base shadow-soft hover:bg-teal-dark hover:-translate-y-0.5 transition-all"
+            >
+              Explore ANTRE
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href="#features"
+              class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/80 backdrop-blur-sm text-teal-deep border border-teal-deep/25 font-semibold text-base hover:bg-mint-soft hover:border-teal-deep transition-all"
+            >
+              Discover Features
+            </a>
+          </div>
+
+          <!-- Subtle Trust Row -->
+          <div class="pt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-charcoal-light">
+            <span class="flex items-center gap-1.5 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-brand"></span>
+              No physical waiting
+            </span>
+            <span class="text-teal-deep/30">&middot;</span>
+            <span class="flex items-center gap-1.5 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-brand"></span>
+              Live ETA
+            </span>
+            <span class="text-teal-deep/30">&middot;</span>
+            <span class="flex items-center gap-1.5 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-brand"></span>
+              Fast Track ready
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Visual Column: Hyper-Realistic 3D Titanium Smartphone Mockup + Auto-Motion -->
+        <div class="lg:col-span-6 relative flex flex-col items-center reveal hero-perspective">
+          <!-- Ambient Pink & Mint Glow behind phone -->
+          <div class="pointer-events-none absolute -inset-8 bg-gradient-to-tr from-mint-aqua/90 via-blush-mist/60 to-teal-light/20 rounded-full blur-3xl opacity-85"></div>
+
+          <!-- Interactive 3D Hover Zone -->
+          <div id="heroPhoneZone" class="relative z-10 w-full max-w-[346px] mx-auto pt-4 pb-6">
+            <!-- Ambient Floating Glassmorphic Chip 1: Anti-Ghosting Active -->
+            <div class="chip-glass chip-drift-a hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl border border-teal-deep/15 absolute -left-14 top-16 z-30">
+              <span class="w-7 h-7 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </span>
+              <span class="text-xs font-bold text-charcoal whitespace-nowrap">Anti-Ghosting Active</span>
+            </div>
+
+            <!-- Ambient Floating Glassmorphic Chip 2: +25 ANTRE Points -->
+            <div class="chip-glass chip-drift-b hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl border border-blush-mist/80 absolute -right-12 top-32 z-30">
+              <span class="w-7 h-7 rounded-xl bg-blush-soft text-teal-deep flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                  <path d="M32 6 L37.5 24.5 L56 30 L37.5 35.5 L32 54 L26.5 35.5 L8 30 L26.5 24.5 Z" />
+                </svg>
+              </span>
+              <span class="text-xs font-bold text-teal-deep whitespace-nowrap">+25 ANTRE Points</span>
+            </div>
+
+            <!-- Ambient Floating Glassmorphic Chip 3: Live ETA -->
+            <div class="chip-glass chip-drift-c hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl border border-teal-deep/15 absolute -left-10 bottom-20 z-30">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-brand animate-pulse shrink-0"></span>
+              <span id="heroFloatingEta" class="text-xs font-bold text-charcoal whitespace-nowrap">Live ETA · 12 min</span>
+            </div>
+
+            <!-- 3D Orbiting Titanium Smartphone -->
+            <div id="heroPhoneStage" class="phone-3d-stage relative">
+              <!-- Side Hardware Buttons -->
+              <span class="hidden sm:block absolute -left-[4px] top-24 w-[4px] h-7 rounded-l bg-slate-500/90 shadow-inner"></span>
+              <span class="hidden sm:block absolute -left-[4px] top-36 w-[4px] h-11 rounded-l bg-slate-500/90 shadow-inner"></span>
+              <span class="hidden sm:block absolute -left-[4px] top-52 w-[4px] h-11 rounded-l bg-slate-500/90 shadow-inner"></span>
+              <span class="hidden sm:block absolute -right-[4px] top-32 w-[4px] h-14 rounded-r bg-slate-500/90 shadow-inner"></span>
+
+              <div class="titanium-frame rounded-[48px] p-[11px] relative">
+                <!-- Subtle Glass Reflection Sheen -->
+                <div class="pointer-events-none absolute inset-[11px] rounded-[37px] bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-45 z-40"></div>
+
+                <!-- Phone Screen -->
+                <div class="bg-[#F7FCFB] rounded-[37px] overflow-hidden pt-2.5 pb-2.5 px-4 space-y-3 relative z-10 min-h-[510px] flex flex-col">
+                  <!-- Status Bar 16:59 + Expandable Dynamic Island -->
+                  <div class="flex items-center justify-between px-1.5 pt-0.5 pb-1 relative z-30">
+                    <span class="text-[11px] font-bold text-charcoal tracking-tight">16:59</span>
+                    <div
+                      id="heroDynamicIsland"
+                      class="w-[96px] h-[24px] bg-slate-950 rounded-full flex items-center justify-between px-2.5 shadow-inner stage-spring overflow-hidden"
+                    >
+                      <span id="heroIslandDot" class="w-1.5 h-1.5 rounded-full bg-mint-aqua opacity-0 transition-opacity"></span>
+                      <span id="heroIslandText" class="text-[9px] font-semibold text-white whitespace-nowrap opacity-0 transition-opacity">Soon!</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-800 ring-1 ring-slate-700 shrink-0"></span>
+                    </div>
+                    <div class="flex items-center gap-1 text-charcoal">
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M2 17h3v4H2v-4zm5-4h3v8H7v-8zm5-4h3v12h-3V9zm5-5h3v17h-3V4z"/></svg>
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 18a2 2 0 100 4 2 2 0 000-4zm-4.95-2.95a7 7 0 019.9 0l1.41-1.41a9 9 0 00-12.72 0l1.41 1.41zm-2.83-2.83a11 11 0 0115.56 0l1.41-1.41a13 13 0 00-18.38 0l1.41 1.41z"/></svg>
+                      <div class="w-5 h-2.5 border border-charcoal/80 rounded-[3px] p-[1px] flex items-center">
+                        <div class="h-full w-4/5 bg-charcoal rounded-[1px]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Stage 3: Smart Notification Toast Dropdown -->
+                  <div
+                    id="heroNotifToast"
+                    class="stage-spring -mt-2 opacity-0 -translate-y-4 pointer-events-none bg-charcoal text-white rounded-2xl px-3.5 py-2.5 shadow-lg flex items-center gap-2.5 z-20"
+                  >
+                    <span class="w-7 h-7 rounded-xl bg-teal-brand flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                      </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[11px] font-bold leading-tight">Your turn is approaching!</p>
+                      <p class="text-[10px] text-mint-aqua leading-tight">2 queues left at Kopitera</p>
+                    </div>
+                  </div>
+
+                  <!-- Top App Bar -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-teal-deep flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                          <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                          <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                          <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-[10px] text-charcoal-light font-medium leading-none">ANTRE App</p>
+                        <p class="text-sm font-display font-bold text-charcoal leading-tight">Kopitera</p>
+                      </div>
+                    </div>
+                    <span id="heroQueueModePill" class="px-2.5 py-1 rounded-full bg-mint-aqua text-teal-deep text-[10px] font-bold stage-spring">
+                      Regular
+                    </span>
+                  </div>
+
+                  <!-- Stage 1, 2 & 4: Dynamic Digital Queue Ticket Card -->
+                  <div
+                    id="heroTicketCard"
+                    class="stage-spring bg-gradient-to-br from-teal-deep to-teal-brand text-white rounded-3xl p-4 shadow-md relative overflow-hidden"
+                  >
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
+                    <div class="flex items-center justify-between mb-2.5">
+                      <span id="heroTicketSubtitle" class="text-[11px] font-medium bg-white/20 px-2.5 py-0.5 rounded-full">
+                        Kafe · Regular Queue
+                      </span>
+                      <span class="text-[11px] font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-mint-badge animate-pulse"></span> Live
+                      </span>
+                    </div>
+
+                    <div class="flex items-end justify-between">
+                      <div>
+                        <p id="heroTicketLabel" class="text-[10px] text-mint-badge/90 uppercase tracking-wider">Queue Number</p>
+                        <p id="heroTicketNumber" class="font-display font-extrabold text-3xl tracking-tight stage-spring">A-14</p>
+                      </div>
+                      <div class="text-right">
+                        <p class="text-[10px] text-mint-badge/90">Est. Wait</p>
+                        <p id="heroEtaText" class="font-display font-bold text-lg">~12 min</p>
+                      </div>
+                    </div>
+
+                    <!-- Stage 2: Live Progress Bar & Ahead Counter -->
+                    <div class="mt-3.5">
+                      <div class="flex justify-between text-[10px] text-mint-badge mb-1">
+                        <span id="heroAheadText">4 ahead</span>
+                        <span id="heroServingText">Now serving: A-10</span>
+                      </div>
+                      <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+                        <div id="heroProgressBar" class="h-full w-1/3 bg-mint-badge rounded-full stage-spring"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Stage 4: Fast Track Priority Switch Highlight -->
+                  <div
+                    id="heroFastTrackPill"
+                    class="stage-spring flex items-center justify-between bg-white border border-teal-deep/15 rounded-2xl p-3"
+                  >
+                    <div class="flex items-center gap-2.5">
+                      <div id="heroFtIcon" class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center stage-spring">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                      </div>
+                      <div>
+                        <p class="text-xs font-bold text-charcoal leading-tight">Fast Track Priority</p>
+                        <p id="heroFtMeta" class="text-[10px] text-charcoal-light">2 slots left · Skip ahead</p>
+                      </div>
+                    </div>
+                    <span id="heroFtAction" class="px-2.5 py-1 rounded-full bg-mint-soft text-teal-deep text-[10px] font-bold">Switch</span>
+                  </div>
+
+                  <!-- Stage 5: Nearby Deals Slide-Up Card -->
+                  <div
+                    id="heroNearbyDeal"
+                    class="stage-spring bg-blush-soft/85 border border-blush-mist rounded-2xl p-3 flex items-center gap-3 opacity-50 translate-y-2 mt-auto"
+                  >
+                    <div class="w-11 h-11 rounded-xl bg-white text-teal-deep flex flex-col items-center justify-center font-display font-extrabold text-[10px] leading-tight shrink-0 shadow-sm">
+                      15%<span>OFF</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[10px] font-bold text-teal-deep uppercase tracking-wide">Nearby Deal</p>
+                      <p class="text-xs font-bold text-charcoal truncate">15% off coffee while waiting</p>
+                      <p class="text-[10px] text-charcoal-light">Kopitera · Valid today</p>
+                    </div>
+                  </div>
+
+                  <!-- Home Indicator Bar -->
+                  <div class="pt-0.5 flex justify-center">
+                    <div class="w-28 h-1 rounded-full bg-charcoal/25"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Realistic Soft Contact Shadow -->
+            <div id="heroContactShadow" class="contact-shadow mx-auto mt-5 w-4/5 h-6 rounded-full"></div>
+          </div>
+
+          <!-- Compact Stage Dots + Pause / Play & Replay Control Pill -->
+          <div class="relative z-20 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-teal-deep/15 shadow-sm">
+            <div class="flex items-center gap-1.5" aria-label="Animation stage progress">
+              <button type="button" onclick="setHeroStage(0)" data-hdot="0" class="hero-dot w-5 h-1.5 rounded-full bg-teal-deep transition-all" aria-label="Stage 1: Queue Number"></button>
+              <button type="button" onclick="setHeroStage(1)" data-hdot="1" class="hero-dot w-1.5 h-1.5 rounded-full bg-teal-deep/25 transition-all" aria-label="Stage 2: Live Progress"></button>
+              <button type="button" onclick="setHeroStage(2)" data-hdot="2" class="hero-dot w-1.5 h-1.5 rounded-full bg-teal-deep/25 transition-all" aria-label="Stage 3: Smart Notification"></button>
+              <button type="button" onclick="setHeroStage(3)" data-hdot="3" class="hero-dot w-1.5 h-1.5 rounded-full bg-teal-deep/25 transition-all" aria-label="Stage 4: Fast Track"></button>
+              <button type="button" onclick="setHeroStage(4)" data-hdot="4" class="hero-dot w-1.5 h-1.5 rounded-full bg-teal-deep/25 transition-all" aria-label="Stage 5: Nearby Deal"></button>
+            </div>
+            <span class="w-px h-3.5 bg-teal-deep/15"></span>
+            <button
+              id="heroTogglePlayBtn"
+              type="button"
+              onclick="toggleHeroAutoPlay()"
+              class="text-[11px] font-bold text-teal-deep hover:text-teal-dark transition-colors flex items-center gap-1"
+            >
+              <span id="heroTogglePlayText">Pause</span>
+            </button>
+            <button
+              type="button"
+              onclick="replayHeroSequence()"
+              class="text-[11px] font-semibold text-charcoal-light hover:text-teal-deep transition-colors"
+              aria-label="Replay sequence"
+            >
+              Replay
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- C. PROBLEM & SOLUTION                                     -->
+    <!-- ========================================================= -->
+    <section class="py-20 lg:py-28 bg-white border-t border-teal-deep/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-blush-soft text-teal-deep text-xs font-bold uppercase tracking-wider mb-3">
+            Problem &amp; Solution
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal">
+            Waiting Shouldn’t Stop Your Day.
+          </h2>
+          <p class="mt-3 text-charcoal-muted text-base sm:text-lg">
+            We identified five everyday frustrations around physical queues and built one seamless digital platform to solve them.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 reveal">
+          <!-- Left: 5 Core Problems -->
+          <div class="bg-blush-soft/45 rounded-3xl p-8 border border-blush-mist/80">
+            <h3 class="font-display font-bold text-xl text-charcoal mb-6 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-white text-teal-deep flex items-center justify-center shadow-sm">✕</span>
+              Traditional Waiting
+            </h3>
+            <ul class="space-y-4 text-sm sm:text-base text-charcoal-muted">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-white text-teal-deep font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Time wasted standing or sitting physically on-site.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-white text-teal-deep font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>Uncertainty about when your turn will actually arrive.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-white text-teal-deep font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Fear of losing your queue spot if you leave the location.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-white text-teal-deep font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span>Difficulty finding useful activities or promos while waiting.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-white text-teal-deep font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <span>Merchants struggling to manage queues and estimate wait times accurately.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: ANTRE Solution -->
+          <div class="bg-gradient-to-br from-mint-aqua/75 to-mint-soft rounded-3xl p-8 border border-teal-deep/15 shadow-card">
+            <h3 class="font-display font-bold text-xl text-teal-deep mb-6 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-teal-deep text-white flex items-center justify-center shadow-sm">✓</span>
+              The ANTRE Way
+            </h3>
+            <ul class="space-y-4 text-sm sm:text-base text-charcoal-muted">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-charcoal">Smart Queue:</strong> Book your queue number digitally from anywhere.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-charcoal">Real-Time Tracking:</strong> Know your exact position and live ETA.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-charcoal">Smart Reminders:</strong> Timely alerts before your turn arrives.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-charcoal">Fast Track Priority:</strong> Skip long lines when you’re in a rush.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-teal-deep text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-charcoal">Merchant Deals &amp; Dashboard:</strong> Organized queues plus nearby promos.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- D. ABOUT US                                               -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-20 lg:py-28 blush-mint-section border-t border-teal-deep/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-teal-deep text-xs font-bold uppercase tracking-wider border border-teal-deep/15 shadow-sm">
+              About Us
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight">
+              More Than Just a <span class="text-teal-deep">Queue Application.</span>
+            </h2>
+            <p class="text-charcoal-muted text-base sm:text-lg leading-relaxed">
+              ANTRE is a digital queue platform designed to transform the way people experience waiting. By connecting users and merchants in one integrated system, ANTRE makes queue management more practical, organized, and efficient.
+            </p>
+
+            <!-- Logo Philosophy Callout -->
+            <div class="bg-white/90 rounded-3xl p-6 border border-teal-deep/15 shadow-card flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div class="w-16 h-16 rounded-2xl bg-teal-deep text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-teal-deep">Logo Philosophy</p>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold text-charcoal">
+                  <span class="px-3 py-1 rounded-full bg-mint-aqua/80 text-teal-deep">Ketertiban</span>
+                  <span class="px-3 py-1 rounded-full bg-blush-soft text-teal-deep">Giliranmu</span>
+                  <span class="px-3 py-1 rounded-full bg-mint-soft text-teal-deep border border-teal-deep/10">Kemudahan</span>
+                </div>
+                <p class="text-xs text-charcoal-light leading-relaxed">
+                  Letter <strong>A</strong> with an upward progress arrow and a 4-point spark at the apex—symbolizing orderly queues and the exact moment it becomes your turn.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Vision / Mission / Purpose Cards -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-white rounded-3xl p-6 border border-teal-deep/10 shadow-sm">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-9 h-9 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center font-bold text-sm">01</span>
+                <h3 class="font-display font-bold text-lg text-teal-deep">Vision</h3>
+              </div>
+              <p class="text-sm text-charcoal-muted leading-relaxed">
+                To become Indonesia’s leading digital queue ecosystem that turns passive waiting time into freedom, comfort, and productivity.
+              </p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-teal-deep/10 shadow-sm">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-9 h-9 rounded-xl bg-blush-soft text-teal-deep flex items-center justify-center font-bold text-sm">02</span>
+                <h3 class="font-display font-bold text-lg text-teal-deep">Mission</h3>
+              </div>
+              <p class="text-sm text-charcoal-muted leading-relaxed">
+                To empower users with real-time queue transparency, Instant QR access, and Fast Track priority while helping merchants streamline operations effortlessly.
+              </p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-teal-deep/10 shadow-sm">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-9 h-9 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center font-bold text-sm">03</span>
+                <h3 class="font-display font-bold text-lg text-teal-deep">Purpose</h3>
+              </div>
+              <p class="text-sm text-charcoal-muted leading-relaxed">
+                Giving every minute back to students, young professionals, and local businesses through trust, innovation, and smart digital convenience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- E. FEATURED FEATURES — MAIN HIGHLIGHT: FAST TRACK         -->
+    <!-- ========================================================= -->
+    <section id="features" class="py-20 lg:py-28 bg-white border-t border-teal-deep/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
+        <!-- Main Highlight Card: Fast Track -->
+        <div class="fast-track-bg rounded-[36px] p-8 sm:p-12 lg:p-14 text-white shadow-soft relative overflow-hidden reveal">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blush-mist/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-mint-aqua/25 blur-3xl"></div>
+
+          <div class="relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Copy -->
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-mint-aqua text-xs font-bold uppercase tracking-wider">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                Main Highlight
+              </span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                FAST TRACK —<br />
+                <span class="text-mint-aqua">YOUR TIME, YOUR PRIORITY.</span>
+              </h2>
+              <p class="text-mint-soft/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Need to get served faster? ANTRE gives users the option to access priority queues through Fast Track, based on merchant availability and applicable conditions.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onclick="toggleFastTrack()"
+                  class="px-7 py-3.5 rounded-full bg-white text-teal-deep font-display font-bold text-sm shadow-lg hover:bg-mint-aqua hover:-translate-y-0.5 transition-all"
+                >
+                  <span id="activateFtLabel">Activate Fast Track</span>
+                </button>
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-mint-aqua">
+                  <span class="w-2 h-2 rounded-full bg-mint-aqua animate-pulse"></span>
+                  <span id="slotsCount">3 slots</span> available at Kopitera
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Comparison Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-white text-charcoal rounded-3xl p-6 shadow-2xl border border-white/40">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-teal-deep text-white flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                        <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                        <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="font-display font-bold text-sm text-charcoal leading-none">Kopitera</p>
+                      <p class="text-[11px] text-charcoal-light mt-0.5">Live Queue Comparison</p>
+                    </div>
+                  </div>
+                  <span id="ftBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-mint-aqua text-teal-deep transition-all">
+                    Regular Active
+                  </span>
+                </div>
+
+                <!-- Regular Queue Card -->
+                <div id="regularCard" class="rounded-2xl p-4 border-2 border-teal-deep bg-mint-soft/60 mb-3 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-display font-bold text-sm text-charcoal">Regular Queue</p>
+                    <span class="text-xs font-bold text-teal-deep">Free</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-charcoal-light">
+                    <span>Ticket #A-14</span>
+                    <span class="font-semibold text-charcoal">Est. 35 min</span>
+                  </div>
+                </div>
+
+                <!-- Fast Track Card -->
+                <div id="fastTrackCard" class="rounded-2xl p-4 border-2 border-slate-200 bg-white mb-4 transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="font-display font-bold text-sm text-teal-deep flex items-center gap-1.5">
+                      Fast Track Queue
+                      <span class="px-1.5 py-0.5 rounded bg-blush-soft text-teal-deep text-[9px] font-bold uppercase">Priority</span>
+                    </p>
+                    <span class="text-xs font-bold text-charcoal">Rp10.000</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-charcoal-light">
+                    <span id="cardSlotsText">3 slots left</span>
+                    <span class="font-bold text-teal-deep">Est. 5 min</span>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-center text-charcoal-light">
+                  Click <strong>Activate Fast Track</strong> to preview priority queue switching.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supporting Features Grid Heading -->
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-mint-aqua text-teal-deep text-xs font-bold uppercase tracking-wider mb-3">
+            Complete Ecosystem
+          </span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal">
+            Everything You Need for a Smarter Wait.
+          </h3>
+        </div>
+
+        <!-- Symmetrical 3x3 Features Grid (8 Supporting + Instant QR Scan) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <div class="bg-mint-soft/70 rounded-3xl p-6 border border-teal-deep/10 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Smart Queue</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Digital queue booking from anywhere in just a few taps.</p>
+          </div>
+          <div class="bg-gradient-to-br from-mint-aqua/80 to-white rounded-3xl p-6 border-2 border-teal-deep/20 shadow-card hover:-translate-y-1 transition-transform relative overflow-hidden">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-teal-deep text-white text-[9px] font-bold uppercase tracking-wider mb-2">New · On-Site</span>
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Instant QR Scan</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Already at the store? Scan the merchant’s QR standee and skip manual searching.</p>
+          </div>
+          <div class="bg-blush-soft/50 rounded-3xl p-6 border border-blush-mist/70 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Real-Time Tracking</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Live queue position and accurate ETA monitoring.</p>
+          </div>
+          <div class="bg-mint-soft/70 rounded-3xl p-6 border border-teal-deep/10 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Smart Reminder</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Timely notifications so you arrive right when your turn nears.</p>
+          </div>
+          <div class="bg-blush-soft/50 rounded-3xl p-6 border border-blush-mist/70 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Nearby Deals</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Discover promos and activities around your waiting location.</p>
+          </div>
+          <div class="bg-blush-soft/50 rounded-3xl p-6 border border-blush-mist/70 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">ANTRE Points</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Earn points automatically through every completed queue.</p>
+          </div>
+          <div class="bg-mint-soft/70 rounded-3xl p-6 border border-teal-deep/10 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">ANTRE Rewards</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Redeem points for vouchers and exclusive merchant benefits.</p>
+          </div>
+          <div class="bg-blush-soft/50 rounded-3xl p-6 border border-blush-mist/70 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Merchant Dashboard</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Organized digital queue control and insights for merchants.</p>
+          </div>
+          <div class="bg-mint-soft/70 rounded-3xl p-6 border border-teal-deep/10 hover:-translate-y-1 transition-transform">
+            <h4 class="font-display font-bold text-base text-teal-deep mb-1.5">Anti-Ghosting &amp; Tukar ANTRE</h4>
+            <p class="text-xs sm:text-sm text-charcoal-muted">Queue accountability, reliability, and flexible queue exchange.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- E1.5 DEDICATED FEATURE: INSTANT QR SCAN (ON-SITE)         -->
+    <!-- ========================================================= -->
+    <section id="qr-scan" class="py-20 lg:py-24 blush-mint-section border-t border-teal-deep/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center reveal">
+          <!-- Left Copy & 3 Highlights -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-teal-deep text-xs font-bold uppercase tracking-wider border border-teal-deep/15 shadow-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" />
+              </svg>
+              ON-SITE SHORTCUT
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal leading-tight">
+              Scan &amp; Queue <span class="text-teal-deep">in Seconds.</span>
+            </h2>
+            <p class="text-charcoal-muted text-base sm:text-lg leading-relaxed">
+              Already at the store? Skip the search. Point your camera at the merchant’s ANTRE QR standee and jump straight to your queue ticket—no guessing categories needed.
+            </p>
+
+            <div class="space-y-3.5 pt-2">
+              <div class="bg-white/90 rounded-2xl p-4 border border-teal-deep/10 shadow-sm flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-display font-bold text-sm text-charcoal">Instant Merchant Recognition</h4>
+                  <p class="text-xs text-charcoal-light mt-0.5">Auto-detects the exact store and service type immediately.</p>
+                </div>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-4 border border-teal-deep/10 shadow-sm flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-blush-soft text-teal-deep flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-display font-bold text-sm text-charcoal">Zero Manual Search</h4>
+                  <p class="text-xs text-charcoal-light mt-0.5">Bypasses browsing categories when you’re already standing at the counter.</p>
+                </div>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-4 border border-teal-deep/10 shadow-sm flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-display font-bold text-sm text-charcoal">Direct Regular / Fast Track Choice</h4>
+                  <p class="text-xs text-charcoal-light mt-0.5">Immediately shows live wait time, Regular Queue, and available Fast Track slots.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive QR Standee & Scanner Preview Card -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-md bg-white rounded-[36px] p-7 sm:p-8 border border-teal-deep/15 shadow-soft text-center space-y-5 relative overflow-hidden">
+              <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-blush-mist/40 blur-2xl"></div>
+              <div class="pointer-events-none absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-mint-aqua/70 blur-2xl"></div>
+
+              <div class="relative z-10 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-soft border border-teal-deep/10">
+                <span class="w-2 h-2 rounded-full bg-teal-brand animate-pulse"></span>
+                <span class="text-[11px] font-bold text-teal-deep">ANTRE Merchant Standee</span>
+              </div>
+
+              <!-- Stylized QR Standee Frame -->
+              <div class="relative z-10 mx-auto w-56 h-56 rounded-3xl bg-gradient-to-br from-slate-900 to-teal-dark p-4 flex items-center justify-center shadow-lg">
+                <!-- Glowing Corner Brackets -->
+                <span class="w-6 h-6 border-t-4 border-l-4 border-mint-aqua rounded-tl-xl absolute top-3 left-3"></span>
+                <span class="w-6 h-6 border-t-4 border-r-4 border-mint-aqua rounded-tr-xl absolute top-3 right-3"></span>
+                <span class="w-6 h-6 border-b-4 border-l-4 border-mint-aqua rounded-bl-xl absolute bottom-3 left-3"></span>
+                <span class="w-6 h-6 border-b-4 border-r-4 border-mint-aqua rounded-br-xl absolute bottom-3 right-3"></span>
+
+                <!-- Animated Laser Line -->
+                <div class="qr-laser-line absolute left-5 right-5 top-5 h-0.5 bg-mint-aqua shadow-[0_0_12px_2px_rgba(209,242,237,0.9)] z-20"></div>
+
+                <!-- Crisp SVG QR Matrix + Center ANTRE Mark -->
+                <div class="bg-white rounded-2xl p-3 relative flex items-center justify-center">
+                  <svg class="w-32 h-32 text-charcoal" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+                    <path d="M8 8h32v32H8V8zm8 8v16h16V16H16zm64-8h32v32H80V8zm8 8v16h16V16H88zM8 80h32v32H8V80zm8 8v16h16V88H16z" />
+                    <rect x="20" y="20" width="8" height="8" rx="1" fill="#0E7A7A" />
+                    <rect x="92" y="20" width="8" height="8" rx="1" fill="#0E7A7A" />
+                    <rect x="20" y="92" width="8" height="8" rx="1" fill="#0E7A7A" />
+                    <rect x="48" y="12" width="8" height="8" /><rect x="64" y="12" width="8" height="8" />
+                    <rect x="56" y="24" width="8" height="8" /><rect x="48" y="36" width="8" height="8" />
+                    <rect x="12" y="52" width="8" height="8" /><rect x="28" y="52" width="8" height="8" />
+                    <rect x="84" y="52" width="8" height="8" /><rect x="104" y="52" width="8" height="8" />
+                    <rect x="12" y="64" width="8" height="8" /><rect x="28" y="64" width="12" height="8" />
+                    <rect x="80" y="64" width="12" height="8" /><rect x="100" y="64" width="12" height="8" />
+                    <rect x="48" y="84" width="8" height="8" /><rect x="64" y="84" width="8" height="8" />
+                    <rect x="80" y="84" width="8" height="8" /><rect x="96" y="84" width="16" height="8" />
+                    <rect x="48" y="100" width="12" height="12" /><rect x="68" y="100" width="8" height="12" />
+                    <rect x="88" y="100" width="12" height="8" /><rect x="104" y="104" width="8" height="8" />
+                  </svg>
+                  <span class="w-9 h-9 rounded-xl bg-teal-deep text-white flex items-center justify-center absolute shadow-md ring-2 ring-white">
+                    <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                      <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                      <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="relative z-10 space-y-1">
+                <p class="font-display font-bold text-lg text-charcoal">Kopitera · Restoran &amp; Kafe</p>
+                <p class="text-xs text-charcoal-light">Scan to get your Regular or Fast Track number instantly.</p>
+              </div>
+
+              <button
+                type="button"
+                onclick="document.getElementById('live-app').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => appGoTo(8), 450);"
+                class="relative z-10 w-full py-3.5 rounded-full bg-teal-deep text-white font-semibold text-sm shadow-card hover:bg-teal-dark hover:-translate-y-0.5 transition-all"
+              >
+                Try QR Scanner in Live App &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- E2. INTERACTIVE LIVE APP PROTOTYPE (#live-app)            -->
+    <!-- ========================================================= -->
+    <section id="live-app" class="py-20 lg:py-28 blush-mint-section relative overflow-hidden border-t border-teal-deep/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-teal-deep text-xs font-bold uppercase tracking-wider border border-teal-deep/10 mb-3">
+            Interactive Demo
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal">
+            Try ANTRE Live Prototype
+          </h2>
+          <p class="mt-3 text-charcoal-muted text-base sm:text-lg">
+            Jalankan langsung 7 layar utama aplikasi ANTRE sesuai alur pemakaian — klik langkah di kiri atau sentuh layar HP di kanan.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Sorted 7-Screen Step Flow Guide -->
+          <div class="lg:col-span-5 space-y-2.5 reveal" id="stepGuide">
+            <button type="button" onclick="appGoTo(1)" data-step="1" class="step-btn w-full text-left p-4 rounded-2xl border-2 border-teal-deep bg-white shadow-card flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-teal-deep text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-teal-deep">Home</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Sapaan, tombol Mulai Antre, <strong>Scan QR</strong>, 6 kategori layanan &amp; Nearby Deals.</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(8)" data-step="8" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-blush-soft text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">QR</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">Scan QR (On-Site Shortcut)</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Scan standee QR di lokasi untuk langsung lompat ke Konfirmasi Antrean.</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(2)" data-step="2" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">Pilih Layanan</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Pilih kategori layanan yang ingin dikunjungi.</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(3)" data-step="3" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">Pilih Merchant</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Cari &amp; pilih tempat (Kopitera, Newlight, Beauty Studio, dll).</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(4)" data-step="4" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">Konfirmasi Antrean</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Pilih Regular Queue atau Fast Track PRIORITAS lalu ambil nomor.</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(5)" data-step="5" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">05</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">Antrean Aktif (Live Demo)</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Pantau nomor, simulasikan antrean bergerak &amp; selesaikan (+20 pts).</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(6)" data-step="6" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">06</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">ANTRE Rewards</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Total poin, Nearby Deals &amp; tukar Voucher Rp10.000 (100 poin).</p>
+              </div>
+            </button>
+            <button type="button" onclick="appGoTo(7)" data-step="7" class="step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all">
+              <span class="w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">07</span>
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal">Profil</p>
+                <p class="text-xs text-charcoal-light mt-0.5">Akun, poin live, riwayat antrean &amp; pengaturan notifikasi.</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right Column: Interactive Realistic Smartphone Runner -->
+          <div class="lg:col-span-7 flex justify-center reveal">
+            <div class="relative w-full max-w-[375px]">
+              <!-- Side Hardware Buttons -->
+              <span class="hidden sm:block absolute -left-[4px] top-24 w-[4px] h-7 rounded-l bg-slate-500/80"></span>
+              <span class="hidden sm:block absolute -left-[4px] top-36 w-[4px] h-11 rounded-l bg-slate-500/80"></span>
+              <span class="hidden sm:block absolute -left-[4px] top-52 w-[4px] h-11 rounded-l bg-slate-500/80"></span>
+              <span class="hidden sm:block absolute -right-[4px] top-36 w-[4px] h-16 rounded-r bg-slate-500/80"></span>
+
+              <div class="bg-gradient-to-b from-slate-700 via-slate-900 to-slate-800 rounded-[50px] p-[12px] shadow-phone ring-1 ring-white/25 relative">
+                <!-- Screen Container -->
+                <div class="bg-[#F7FCFB] rounded-[38px] overflow-hidden flex flex-col h-[700px] relative">
+                  <!-- Status Bar 16:59 + Dynamic Island -->
+                  <div class="flex items-center justify-between px-6 pt-3 pb-2 bg-white/90 shrink-0">
+                    <span class="text-[11px] font-bold text-charcoal tracking-tight">16:59</span>
+                    <div class="w-[96px] h-[22px] bg-slate-950 rounded-full flex items-center justify-end pr-2 shadow-inner">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-800 ring-1 ring-slate-700"></span>
+                    </div>
+                    <div class="flex items-center gap-1 text-charcoal">
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M2 17h3v4H2v-4zm5-4h3v8H7v-8zm5-4h3v12h-3V9zm5-5h3v17h-3V4z"/></svg>
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 18a2 2 0 100 4 2 2 0 000-4zm-4.95-2.95a7 7 0 019.9 0l1.41-1.41a9 9 0 00-12.72 0l1.41 1.41zm-2.83-2.83a11 11 0 0115.56 0l1.41-1.41a13 13 0 00-18.38 0l1.41 1.41z"/></svg>
+                      <div class="w-5 h-2.5 border border-charcoal/80 rounded-[3px] p-[1px] flex items-center">
+                        <div class="h-full w-4/5 bg-charcoal rounded-[1px]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- App Header -->
+                  <div class="flex items-center justify-between px-4 py-2.5 bg-white border-b border-teal-deep/10 shrink-0">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-teal-deep flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                          <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                          <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
+                          <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="font-display font-extrabold text-sm text-teal-deep leading-none">ANTRE<span class="text-blush-mist">.</span></p>
+                        <p class="text-[10px] text-charcoal-light leading-tight">Your Time, Your Turn.</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="appGoTo(7)" class="w-8 h-8 rounded-full bg-mint-aqua text-teal-deep flex items-center justify-center hover:bg-teal-deep hover:text-white transition-colors" aria-label="Profil">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Scrollable App Screens Area -->
+                  <div id="appScreenBody" class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+                    <!-- Dynamic screen content rendered by JS -->
+                  </div>
+
+                  <!-- Persistent Bottom Tab Bar -->
+                  <nav class="bg-white border-t border-teal-deep/10 px-2 pt-2 pb-1 grid grid-cols-5 gap-1 shrink-0" aria-label="App Navigation">
+                    <button type="button" onclick="appGoTo(1)" data-tab="1" class="app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-teal-deep">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+                      <span class="text-[10px] font-semibold">Home</span>
+                    </button>
+                    <button type="button" onclick="appGoTo(2)" data-tab="2" class="app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-charcoal-light">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+                      <span class="text-[10px] font-semibold">Layanan</span>
+                    </button>
+                    <button type="button" onclick="appGoTo(5)" data-tab="5" class="app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-charcoal-light">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+                      <span class="text-[10px] font-semibold">Antrean</span>
+                    </button>
+                    <button type="button" onclick="appGoTo(6)" data-tab="6" class="app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-charcoal-light">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                      <span class="text-[10px] font-semibold">Rewards</span>
+                    </button>
+                    <button type="button" onclick="appGoTo(7)" data-tab="7" class="app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-charcoal-light">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                      <span class="text-[10px] font-semibold">Profil</span>
+                    </button>
+                  </nav>
+
+                  <!-- Home Indicator Bar -->
+                  <div class="bg-white pb-2 pt-0.5 flex justify-center shrink-0">
+                    <div class="w-28 h-1 rounded-full bg-charcoal/25"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- F. HOW IT WORKS                                           -->
+    <!-- ========================================================= -->
+    <section id="how-it-works" class="py-20 lg:py-28 bg-mint-soft/60">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-teal-deep text-xs font-bold uppercase tracking-wider border border-teal-deep/10 mb-3">
+            Simple Flow
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal">
+            Six Simple Steps to a Better Waiting Experience.
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <div class="bg-white rounded-3xl p-7 border border-teal-deep/10 shadow-sm relative">
+            <span class="font-display font-extrabold text-4xl text-mint-badge absolute top-5 right-6">01</span>
+            <h3 class="font-display font-bold text-lg text-teal-deep mb-2 pt-2">Choose a Service</h3>
+            <p class="text-sm text-charcoal-muted">Browse categories like cafes, restaurants, salons, clinics, or workshops.</p>
+            <button type="button" onclick="document.getElementById('live-app').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => appGoTo(8), 450);" class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush-soft text-teal-deep text-[11px] font-bold hover:bg-mint-aqua transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" /></svg>
+              Or simply Scan QR on-site
+            </button>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-teal-deep/10 shadow-sm relative">
+            <span class="font-display font-extrabold text-4xl text-mint-badge absolute top-5 right-6">02</span>
+            <h3 class="font-display font-bold text-lg text-teal-deep mb-2 pt-2">Select a Merchant</h3>
+            <p class="text-sm text-charcoal-muted">Pick your destination and check live queue length before booking.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-teal-deep/10 shadow-sm relative">
+            <span class="font-display font-extrabold text-4xl text-mint-badge absolute top-5 right-6">03</span>
+            <h3 class="font-display font-bold text-lg text-teal-deep mb-2 pt-2">Get Your Queue Number</h3>
+            <p class="text-sm text-charcoal-muted">Book digitally in one tap and receive your instant ticket.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-teal-deep/10 shadow-sm relative">
+            <span class="font-display font-extrabold text-4xl text-mint-badge absolute top-5 right-6">04</span>
+            <h3 class="font-display font-bold text-lg text-teal-deep mb-2 pt-2">Track Your Queue</h3>
+            <p class="text-sm text-charcoal-muted">Monitor live progress and estimated wait time from anywhere.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-teal-deep/10 shadow-sm relative">
+            <span class="font-display font-extrabold text-4xl text-mint-badge absolute top-5 right-6">05</span>
+            <h3 class="font-display font-bold text-lg text-teal-deep mb-2 pt-2">Get Notified</h3>
+            <p class="text-sm text-charcoal-muted">Receive smart reminders so you arrive right on time.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-teal-deep/10 shadow-sm relative">
+            <span class="font-display font-extrabold text-4xl text-mint-badge absolute top-5 right-6">06</span>
+            <h3 class="font-display font-bold text-lg text-teal-deep mb-2 pt-2">Get Served &amp; Earn Rewards</h3>
+            <p class="text-sm text-charcoal-muted">Enjoy smooth service and collect ANTRE Points for vouchers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- G. POTENTIAL IMPACT                                       -->
+    <!-- ========================================================= -->
+    <section id="impact" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-mint-aqua text-teal-deep text-xs font-bold uppercase tracking-wider mb-3">
+            Shared Value
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal">
+            Making Every Minute Matter.
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 reveal">
+          <!-- For Users -->
+          <div class="bg-mint-soft rounded-3xl p-8 border border-teal-deep/10">
+            <h3 class="font-display font-bold text-xl text-teal-deep mb-5">For Users</h3>
+            <ul class="space-y-3 text-charcoal-muted text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><span class="text-teal-brand font-bold">•</span> Flexible time management.</li>
+              <li class="flex items-start gap-2.5"><span class="text-teal-brand font-bold">•</span> Reduced physical waiting.</li>
+              <li class="flex items-start gap-2.5"><span class="text-teal-brand font-bold">•</span> Better service experience.</li>
+            </ul>
+          </div>
+
+          <!-- For Merchants -->
+          <div class="bg-teal-deep text-white rounded-3xl p-8 shadow-soft">
+            <h3 class="font-display font-bold text-xl text-mint-badge mb-5">For Merchants</h3>
+            <ul class="space-y-3 text-mint-soft/90 text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><span class="text-mint-badge font-bold">•</span> Organized customer queues.</li>
+              <li class="flex items-start gap-2.5"><span class="text-mint-badge font-bold">•</span> Improved operational efficiency.</li>
+              <li class="flex items-start gap-2.5"><span class="text-mint-badge font-bold">•</span> Better customer management.</li>
+            </ul>
+          </div>
+
+          <!-- For Local Businesses -->
+          <div class="bg-blush-soft/50 rounded-3xl p-8 border border-blush-mist">
+            <h3 class="font-display font-bold text-xl text-teal-deep mb-5">For Local Businesses</h3>
+            <ul class="space-y-3 text-charcoal-muted text-sm sm:text-base">
+              <li class="flex items-start gap-2.5"><span class="text-teal-brand font-bold">•</span> Increased promotional opportunities.</li>
+              <li class="flex items-start gap-2.5"><span class="text-teal-brand font-bold">•</span> Greater customer exposure.</li>
+              <li class="flex items-start gap-2.5"><span class="text-teal-brand font-bold">•</span> Collaborative voucher campaigns.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- H. CTA SECTION                                            -->
+    <!-- ========================================================= -->
+    <section class="py-16 lg:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto rounded-[36px] bg-gradient-to-r from-mint-aqua via-mint-soft to-blush-soft p-10 sm:p-16 text-center border border-teal-deep/10 shadow-card reveal">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-charcoal mb-4">
+          READY TO TAKE BACK YOUR TIME?
+        </h2>
+        <p class="text-base sm:text-lg text-charcoal-muted max-w-xl mx-auto mb-8">
+          Join ANTRE and experience a smarter way to wait.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#contact" class="px-8 py-4 rounded-full bg-teal-deep text-white font-semibold shadow-soft hover:bg-teal-dark transition-all">
+            Start Your Journey
+          </a>
+          <a href="#contact" class="px-8 py-4 rounded-full bg-white text-teal-deep border border-teal-deep/25 font-semibold hover:bg-mint-soft transition-all">
+            Become Our Merchant Partner
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- I. CONTACT US                                             -->
+    <!-- ========================================================= -->
+    <section id="contact" class="py-20 lg:py-28 bg-white border-t border-teal-deep/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-mint-aqua text-teal-deep text-xs font-bold uppercase tracking-wider">
+            Contact Us
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal">
+            Let’s Transform Waiting Together.
+          </h2>
+          <p class="text-charcoal-muted leading-relaxed">
+            Have questions about ANTRE or interested in partnering as a merchant? Drop us a message and our team will get back to you shortly.
+          </p>
+          <div class="pt-2 space-y-3 text-sm text-charcoal-muted">
+            <p class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-mint-soft text-teal-deep flex items-center justify-center font-bold">@</span>
+              <span>hello@antre.id</span>
+            </p>
+            <p class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-mint-soft text-teal-deep flex items-center justify-center font-bold">IG</span>
+              <span>@antre.indonesia</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Contact Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="contactForm" class="bg-[#FAFDFC] rounded-3xl p-7 sm:p-9 border border-teal-deep/10 shadow-card space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" for="name">Name</label>
+                <input id="name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-brand focus:ring-2 focus:ring-mint-badge bg-white" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-charcoal mb-1.5" for="email">Email</label>
+                <input id="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-brand focus:ring-2 focus:ring-mint-badge bg-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-charcoal mb-1.5" for="inquiry">Inquiry Type</label>
+              <select id="inquiry" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-brand focus:ring-2 focus:ring-mint-badge bg-white">
+                <option value="General">General Inquiry</option>
+                <option value="Merchant Partnership">Merchant Partnership</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-charcoal mb-1.5" for="message">Message</label>
+              <textarea id="message" rows="4" required placeholder="Tell us how we can help..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-brand focus:ring-2 focus:ring-mint-badge bg-white"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-teal-deep text-white font-semibold hover:bg-teal-dark transition-all shadow-card">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- J. FOOTER                                                 -->
+  <!-- ========================================================= -->
+  <footer class="bg-slate-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-teal-deep flex items-center justify-center text-white shadow-sm">
+          <!-- Reverse White ANTRE Minimalist SVG Monogram -->
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <p class="font-display font-extrabold text-white text-lg leading-none">ANTRE</p>
+          <p class="text-xs text-slate-400 mt-1">Your Time, Your Turn.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-sm">
+        <a href="#home" class="hover:text-mint-badge transition-colors">Home</a>
+        <a href="#about" class="hover:text-mint-badge transition-colors">About Us</a>
+        <a href="#features" class="hover:text-mint-badge transition-colors">Features</a>
+        <a href="#how-it-works" class="hover:text-mint-badge transition-colors">How It Works</a>
+        <a href="#impact" class="hover:text-mint-badge transition-colors">Impact</a>
+        <a href="#contact" class="hover:text-mint-badge transition-colors">Contact Us</a>
+      </div>
+
+      <p class="text-xs text-slate-400">&copy; 2026 ANTRE. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-teal-deep text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 transition-all">
+    <svg class="w-5 h-5 text-mint-badge shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    <p id="toastMessage" class="text-sm font-medium">Message sent successfully!</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVITY SCRIPT                                      -->
+  <!-- ========================================================= -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Interactive Fast Track activation toggle
+    let ftActivated = false;
+    function toggleFastTrack() {
+      ftActivated = !ftActivated;
+      const regularCard = document.getElementById('regularCard');
+      const fastTrackCard = document.getElementById('fastTrackCard');
+      const ftBadge = document.getElementById('ftBadge');
+      const btnLabel = document.getElementById('activateFtLabel');
+      const slotsCount = document.getElementById('slotsCount');
+      const cardSlotsText = document.getElementById('cardSlotsText');
+
+      if (ftActivated) {
+        regularCard.className = 'rounded-2xl p-4 border-2 border-slate-200 bg-white opacity-60 mb-3 transition-all';
+        fastTrackCard.className = 'rounded-2xl p-4 border-2 border-teal-deep bg-mint-soft mb-4 shadow-md transition-all';
+        ftBadge.textContent = 'Fast Track Active';
+        ftBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-deep text-white transition-all';
+        btnLabel.textContent = 'Priority Activated (#FT-08)';
+        slotsCount.textContent = '2 slots';
+        cardSlotsText.textContent = '2 slots left';
+        showToast('Fast Track activated! Your wait dropped from 35 mins to 5 mins.');
+      } else {
+        regularCard.className = 'rounded-2xl p-4 border-2 border-teal-deep bg-mint-soft/60 mb-3 transition-all';
+        fastTrackCard.className = 'rounded-2xl p-4 border-2 border-slate-200 bg-white mb-4 transition-all';
+        ftBadge.textContent = 'Regular Active';
+        ftBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-mint-aqua text-teal-deep transition-all';
+        btnLabel.textContent = 'Activate Fast Track';
+        slotsCount.textContent = '3 slots';
+        cardSlotsText.textContent = '3 slots left';
+      }
+    }
+
+    // Contact Form Submission & Toast Feedback
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      showToast(`Thanks, ${name}! Our ANTRE team will contact you shortly.`);
+      contactForm.reset();
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3800);
+    }
+
+    // Scroll Reveal Animations using IntersectionObserver
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // =========================================================
+    // INTERACTIVE 7-SCREEN ANTRE LIVE PROTOTYPE
+    // =========================================================
+    const appState = {
+      screen: 1,
+      selectedService: 'Restoran & Kafe',
+      searchQuery: '',
+      selectedMerchant: { name: 'Kopitera', category: 'Kafe', eta: 15 },
+      queueType: 'regular', // 'regular' | 'fasttrack'
+      activeQueue: null,    // { ticket, merchant, type, position, eta }
+      points: 120,
+      historyCount: 0,
+      notifEnabled: true,
+    };
+
+    const appServices = [
+      { id: 'Restoran & Kafe', label: 'Restoran & Kafe', icon: '☕' },
+      { id: 'Salon & Beauty', label: 'Salon & Beauty', icon: '💇' },
+      { id: 'Kesehatan', label: 'Kesehatan', icon: '🏥' },
+      { id: 'Otomotif', label: 'Otomotif', icon: '🚗' },
+      { id: 'Layanan Publik', label: 'Layanan Publik', icon: '🏛️' },
+      { id: 'Lainnya', label: 'Lainnya', icon: '✨' },
+    ];
+
+    const appMerchants = [
+      { name: 'Kopitera', category: 'Kafe', service: 'Restoran & Kafe', eta: 15 },
+      { name: 'Newlight', category: 'Restoran', service: 'Restoran & Kafe', eta: 25 },
+      { name: 'Beauty Studio', category: 'Salon', service: 'Salon & Beauty', eta: 20 },
+      { name: 'Sehat Clinic', category: 'Klinik', service: 'Kesehatan', eta: 30 },
+      { name: 'Auto Care', category: 'Bengkel', service: 'Otomotif', eta: 35 },
+    ];
+
+    function appGoTo(screen) {
+      appState.screen = screen;
+      renderApp();
+      updateStepGuide(screen);
+      updateBottomTabs(screen);
+      const body = document.getElementById('appScreenBody');
+      if (body) body.scrollTop = 0;
+    }
+
+    function updateStepGuide(screen) {
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-step'));
+        const badge = btn.querySelector('span');
+        const title = btn.querySelector('p');
+        if (s === screen) {
+          btn.className = 'step-btn w-full text-left p-4 rounded-2xl border-2 border-teal-deep bg-white shadow-card flex items-start gap-3.5 transition-all';
+          badge.className = 'w-8 h-8 rounded-xl bg-teal-deep text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          title.className = 'font-display font-bold text-sm sm:text-base text-teal-deep';
+        } else {
+          btn.className = 'step-btn w-full text-left p-4 rounded-2xl border border-teal-deep/10 bg-white/75 hover:bg-white flex items-start gap-3.5 transition-all';
+          badge.className = 'w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          title.className = 'font-display font-bold text-sm sm:text-base text-charcoal';
+        }
+      });
+    }
+
+    function updateBottomTabs(screen) {
+      const tabMap = { 1: 1, 2: 2, 3: 2, 4: 2, 5: 5, 6: 6, 7: 7, 8: 1 };
+      const activeTab = tabMap[screen] || 1;
+      document.querySelectorAll('.app-tab').forEach((tab) => {
+        const t = Number(tab.getAttribute('data-tab'));
+        if (t === activeTab) {
+          tab.className = 'app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-teal-deep bg-mint-soft/80';
+        } else {
+          tab.className = 'app-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-charcoal-light hover:text-teal-deep';
+        }
+      });
+    }
+
+    function appSelectService(serviceName) {
+      appState.selectedService = serviceName;
+      appState.searchQuery = '';
+      appGoTo(3);
+    }
+
+    function appSearchMerchant(val) {
+      appState.searchQuery = val;
+      renderApp();
+      const input = document.getElementById('merchantSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function appSelectMerchant(name) {
+      const m = appMerchants.find((x) => x.name === name);
+      if (m) appState.selectedMerchant = m;
+      appGoTo(4);
+    }
+
+    function appSetQueueType(type) {
+      appState.queueType = type;
+      renderApp();
+    }
+
+    function appCreateQueue() {
+      const isFt = appState.queueType === 'fasttrack';
+      appState.activeQueue = {
+        ticket: isFt ? 'FT-01' : 'A-101',
+        merchant: appState.selectedMerchant.name,
+        type: isFt ? 'Fast Track PRIORITAS' : 'Regular Queue',
+        position: isFt ? 1 : 4,
+        eta: isFt ? 5 : appState.selectedMerchant.eta,
+      };
+      showToast(`Nomor antrean ${appState.activeQueue.ticket} di ${appState.activeQueue.merchant} berhasil dibuat!`);
+      appGoTo(5);
+    }
+
+    function appSimulateMove() {
+      if (!appState.activeQueue) return;
+      if (appState.activeQueue.position > 0) {
+        appState.activeQueue.position -= 1;
+        appState.activeQueue.eta = Math.max(0, appState.activeQueue.eta - (appState.activeQueue.position === 0 ? appState.activeQueue.eta : 5));
+        if (appState.activeQueue.position === 1) {
+          showToast('Pengingat: Giliranmu semakin dekat! Sisa 1 orang lagi.');
+        } else if (appState.activeQueue.position === 0) {
+          showToast('Sekarang giliranmu! Silakan menuju meja layanan.');
+        } else {
+          showToast(`Antrean bergerak! Posisi kamu sekarang ${appState.activeQueue.position} dari depan.`);
+        }
+        renderApp();
+      }
+    }
+
+    function appCompleteQueue() {
+      if (!appState.activeQueue) return;
+      appState.activeQueue = null;
+      appState.points += 20;
+      appState.historyCount += 1;
+      showToast('Antrean selesai! Kamu mendapat +20 ANTRE Points.');
+      appGoTo(6);
+    }
+
+    function appRedeemVoucher() {
+      if (appState.points < 100) {
+        showToast('Poin belum cukup. Selesaikan antrean untuk menambah poin!');
+        return;
+      }
+      appState.points -= 100;
+      showToast('Voucher Rp10.000 berhasil ditukar! (-100 poin)');
+      renderApp();
+    }
+
+    function appToggleNotif() {
+      appState.notifEnabled = !appState.notifEnabled;
+      showToast(appState.notifEnabled ? 'Notifikasi antrean diaktifkan.' : 'Notifikasi antrean dimatikan.');
+      renderApp();
+    }
+
+    let qrScanInProgress = false;
+    function appSimulateQrScan() {
+      if (qrScanInProgress) return;
+      qrScanInProgress = true;
+      const flash = document.getElementById('qrSuccessOverlay');
+      if (flash) {
+        flash.classList.remove('opacity-0', 'pointer-events-none');
+        flash.classList.add('opacity-100');
+      }
+      appState.selectedService = 'Restoran & Kafe';
+      appState.selectedMerchant = { name: 'Kopitera', category: 'Kafe', eta: 15 };
+      showToast('QR terdeteksi! Kopitera — Restoran & Kafe.');
+      setTimeout(() => {
+        qrScanInProgress = false;
+        appGoTo(4);
+      }, 950);
+    }
+
+    function renderApp() {
+      const el = document.getElementById('appScreenBody');
+      if (!el) return;
+
+      if (appState.screen === 1) {
+        el.innerHTML = `
+          <div class="rounded-3xl p-5 bg-gradient-to-br from-mint-aqua via-mint-soft to-blush-soft border border-teal-deep/10 shadow-sm">
+            <p class="text-[11px] font-bold tracking-wider text-teal-deep uppercase mb-1">HALO, PENGGUNA ANTRE!</p>
+            <h3 class="font-display font-extrabold text-lg text-charcoal leading-snug">Ambil nomor antrean dan pantau giliranmu dari mana saja.</h3>
+            <div class="mt-4 flex gap-2">
+              <button type="button" onclick="appGoTo(2)" class="flex-1 py-2.5 rounded-full bg-teal-deep text-white font-semibold text-xs shadow hover:bg-teal-dark transition-all">
+                Mulai Antre &rarr;
+              </button>
+              <button type="button" onclick="appGoTo(8)" class="px-4 py-2.5 rounded-full bg-white text-teal-deep border border-teal-deep/20 font-bold text-xs shadow-sm hover:bg-mint-soft transition-all inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2" /></svg>
+                Scan QR
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <p class="text-xs font-bold text-charcoal">Pilih layanan</p>
+              <button type="button" onclick="appGoTo(2)" class="text-[11px] font-semibold text-teal-brand">Lihat semua</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${appServices.map((s) => `
+                <button type="button" onclick="appSelectService('${s.id}')" class="bg-white rounded-2xl p-2.5 border border-teal-deep/10 flex flex-col items-center gap-1.5 hover:border-teal-deep transition-all">
+                  <span class="text-lg">${s.icon}</span>
+                  <span class="text-[10px] font-semibold text-charcoal text-center leading-tight">${s.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-teal-deep/10 shadow-sm">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-blush-soft text-teal-deep text-[9px] font-bold uppercase mb-1.5">Nearby Deals</span>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-charcoal">Promo waktu menunggu</p>
+                <p class="text-[11px] text-charcoal-light">Temukan penawaran dari merchant sekitar.</p>
+              </div>
+              <button type="button" onclick="appGoTo(6)" class="px-3.5 py-1.5 rounded-full bg-mint-aqua text-teal-deep text-[11px] font-bold shrink-0">Lihat</button>
+            </div>
+          </div>
+        `;
+      } else if (appState.screen === 2) {
+        el.innerHTML = `
+          <div>
+            <button type="button" onclick="appGoTo(1)" class="text-xs font-semibold text-teal-deep mb-2 inline-flex items-center gap-1">&larr; Kembali</button>
+            <h3 class="font-display font-extrabold text-lg text-charcoal">Pilih layanan</h3>
+            <p class="text-xs text-charcoal-light">Layanan apa yang ingin kamu kunjungi?</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            ${appServices.map((s) => `
+              <button type="button" onclick="appSelectService('${s.id}')" class="bg-white rounded-2xl p-4 border border-teal-deep/10 hover:border-teal-deep shadow-sm text-left space-y-2 transition-all">
+                <span class="w-10 h-10 rounded-xl bg-mint-soft flex items-center justify-center text-xl">${s.icon}</span>
+                <p class="text-xs font-bold text-charcoal leading-tight">${s.label}</p>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (appState.screen === 3) {
+        const q = appState.searchQuery.toLowerCase();
+        const filtered = appMerchants.filter((m) =>
+          m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q)
+        );
+        el.innerHTML = `
+          <div>
+            <button type="button" onclick="appGoTo(2)" class="text-xs font-semibold text-teal-deep mb-2 inline-flex items-center gap-1">&larr; Kembali</button>
+            <h3 class="font-display font-extrabold text-lg text-charcoal">Pilih merchant</h3>
+            <p class="text-xs text-charcoal-light">Pilih tempat yang ingin dikunjungi</p>
+          </div>
+          <input id="merchantSearchInput" type="text" value="${appState.searchQuery}" oninput="appSearchMerchant(this.value)" placeholder="Cari nama merchant..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-teal-deep/15 text-xs focus:outline-none focus:border-teal-deep" />
+          <div class="space-y-2.5">
+            ${filtered.map((m) => `
+              <div class="bg-white rounded-2xl p-3.5 border border-teal-deep/10 flex items-center justify-between gap-2 shadow-sm">
+                <div>
+                  <p class="text-sm font-bold text-charcoal">${m.name}</p>
+                  <p class="text-[11px] text-charcoal-light">${m.category} &middot; Estimasi ${m.eta} menit</p>
+                </div>
+                <button type="button" onclick="appSelectMerchant('${m.name}')" class="px-4 py-1.5 rounded-full bg-teal-deep text-white text-xs font-semibold hover:bg-teal-dark shrink-0">Pilih</button>
+              </div>
+            `).join('')}
+            ${filtered.length === 0 ? '<p class="text-xs text-center text-charcoal-light py-6">Merchant tidak ditemukan.</p>' : ''}
+          </div>
+          <p class="text-[10px] text-charcoal-light text-center">Contoh merchant untuk demonstrasi prototype.</p>
+        `;
+      } else if (appState.screen === 4) {
+        const isFt = appState.queueType === 'fasttrack';
+        el.innerHTML = `
+          <div>
+            <button type="button" onclick="appGoTo(3)" class="text-xs font-semibold text-teal-deep mb-2 inline-flex items-center gap-1">&larr; Kembali</button>
+            <h3 class="font-display font-extrabold text-lg text-charcoal">Konfirmasi antrean</h3>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-teal-deep/10 shadow-sm space-y-2">
+            <p class="text-[10px] font-bold text-charcoal-light uppercase">Merchant pilihan</p>
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-base text-teal-deep">${appState.selectedMerchant.name}</p>
+                <p class="text-xs text-charcoal-light">${appState.selectedMerchant.category}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] text-charcoal-light">Estimasi tunggu</p>
+                <p class="font-display font-bold text-sm text-charcoal">${isFt ? '5' : appState.selectedMerchant.eta} menit</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-charcoal">Pilih jenis antrean</p>
+            <button type="button" onclick="appSetQueueType('regular')" class="w-full text-left p-3.5 rounded-2xl border-2 transition-all ${!isFt ? 'border-teal-deep bg-mint-soft' : 'border-slate-200 bg-white'}">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-charcoal">Regular Queue</p>
+                <span class="text-[10px] font-bold text-teal-deep">Gratis</span>
+              </div>
+              <p class="text-[11px] text-charcoal-light mt-0.5">Antrean reguler tanpa biaya prioritas.</p>
+            </button>
+            <button type="button" onclick="appSetQueueType('fasttrack')" class="w-full text-left p-3.5 rounded-2xl border-2 transition-all ${isFt ? 'border-teal-deep bg-blush-soft/70' : 'border-slate-200 bg-white'}">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold text-teal-deep">Fast Track <span class="ml-1 px-1.5 py-0.5 rounded bg-teal-deep text-white text-[9px]">PRIORITAS</span></p>
+                <span class="text-[10px] font-bold text-charcoal">Rp10.000</span>
+              </div>
+              <p class="text-[11px] text-charcoal-light mt-0.5">Pilihan antrean prioritas jika kuota tersedia.</p>
+            </button>
+          </div>
+          <button type="button" onclick="appCreateQueue()" class="w-full py-3 rounded-full bg-teal-deep text-white font-semibold text-xs shadow hover:bg-teal-dark transition-all">
+            Ambil Nomor Antrean
+          </button>
+          <p class="text-[10px] text-center text-charcoal-light">Simulasi prototype. Tidak ada pembayaran sungguhan.</p>
+        `;
+      } else if (appState.screen === 5) {
+        if (!appState.activeQueue) {
+          el.innerHTML = `
+            <div class="text-center py-10 space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-mint-aqua text-teal-deep mx-auto flex items-center justify-center text-2xl">🎫</div>
+              <div>
+                <h3 class="font-display font-bold text-base text-charcoal">Belum ada antrean aktif</h3>
+                <p class="text-xs text-charcoal-light mt-1">Pilih layanan dan merchant untuk mendapatkan nomor antreanmu.</p>
+              </div>
+              <button type="button" onclick="appGoTo(2)" class="px-6 py-2.5 rounded-full bg-teal-deep text-white font-semibold text-xs">Mulai Antre</button>
+            </div>
+          `;
+        } else {
+          const q = appState.activeQueue;
+          el.innerHTML = `
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-extrabold text-base text-charcoal">ANTREAN AKTIF</h3>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-mint-aqua text-teal-deep text-[10px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-deep animate-pulse"></span> Live Demo
+              </span>
+            </div>
+            <div class="bg-gradient-to-br from-teal-deep to-teal-brand text-white rounded-3xl p-5 shadow-md text-center space-y-2">
+              <p class="text-[10px] uppercase tracking-wider text-mint-badge">NOMOR ANTREAN KAMU</p>
+              <p class="font-display font-extrabold text-4xl tracking-tight">${q.ticket}</p>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-[10px] font-semibold">${q.type} &middot; ${q.merchant}</span>
+              <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/15 mt-2">
+                <div>
+                  <p class="text-[10px] text-mint-badge">Posisi antrean</p>
+                  <p class="font-display font-bold text-sm">${q.position === 0 ? 'Giliranmu!' : q.position + ' dari depan'}</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-mint-badge">Estimasi tunggu</p>
+                  <p class="font-display font-bold text-sm">${q.eta} menit</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-mint-soft rounded-2xl p-3 border border-teal-deep/10 text-[11px] text-charcoal-muted">
+              ${q.position === 0 ? 'Silakan menuju ke counter layanan sekarang.' : 'Nomor antrean berhasil dibuat. Kamu akan menerima pengingat saat giliran semakin dekat.'}
+            </div>
+            <div class="space-y-2.5">
+              <button type="button" onclick="appSimulateMove()" ${q.position === 0 ? 'disabled' : ''} class="w-full py-2.5 rounded-full border-2 border-teal-deep text-teal-deep font-semibold text-xs hover:bg-mint-soft transition-all disabled:opacity-40">
+                Simulasikan antrean bergerak
+              </button>
+              <button type="button" onclick="appCompleteQueue()" class="w-full py-2.5 rounded-full bg-teal-deep text-white font-semibold text-xs shadow hover:bg-teal-dark transition-all">
+                Selesaikan antrean (+20 pts)
+              </button>
+            </div>
+          `;
+        }
+      } else if (appState.screen === 6) {
+        el.innerHTML = `
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-charcoal">ANTRE Rewards</h3>
+            <p class="text-xs text-charcoal-light">Kumpulkan poin dari aktivitas antreanmu.</p>
+          </div>
+          <div class="rounded-3xl p-5 bg-gradient-to-br from-mint-aqua via-white to-blush-soft border border-teal-deep/10 shadow-sm">
+            <p class="text-[10px] font-bold tracking-wider text-charcoal-light uppercase">TOTAL POIN KAMU</p>
+            <p class="font-display font-extrabold text-4xl text-charcoal mt-1">${appState.points} <span class="text-lg font-bold text-teal-deep">pts</span></p>
+            <p class="text-[11px] text-charcoal-light mt-1">Poin dapat ditukar dengan reward yang tersedia.</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-charcoal mb-2">Nearby Deals</p>
+            <div class="space-y-2">
+              <div class="bg-white rounded-2xl p-3 border border-teal-deep/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🥤</span>
+                  <div>
+                    <p class="text-xs font-bold text-charcoal">Diskon minuman 15%</p>
+                    <p class="text-[10px] text-charcoal-light">Promo merchant sekitar</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-mint-aqua text-teal-deep text-[9px] font-bold">PROMO</span>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border border-teal-deep/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🍰</span>
+                  <div>
+                    <p class="text-xs font-bold text-charcoal">Buy 1 Get 1 pastry</p>
+                    <p class="text-[10px] text-charcoal-light">Promo selama menunggu</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-mint-aqua text-teal-deep text-[9px] font-bold">PROMO</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-charcoal mb-2">Tukar poin</p>
+            <div class="bg-white rounded-2xl p-3.5 border border-teal-deep/10 flex items-center justify-between gap-2 shadow-sm">
+              <div>
+                <p class="text-xs font-bold text-charcoal">Voucher Rp10.000</p>
+                <p class="text-[11px] text-charcoal-light">100 poin</p>
+              </div>
+              <button type="button" onclick="appRedeemVoucher()" class="px-4 py-1.5 rounded-full bg-mint-aqua text-teal-deep text-xs font-bold hover:bg-teal-deep hover:text-white transition-colors">Tukar</button>
+            </div>
+          </div>
+        `;
+      } else if (appState.screen === 7) {
+        el.innerHTML = `
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-charcoal">Profil</h3>
+            <p class="text-xs text-charcoal-light">Kelola akun dan aktivitas antreanmu.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-4 border border-teal-deep/10 shadow-sm flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-teal-deep text-white font-display font-extrabold flex items-center justify-center text-base">PA</div>
+            <div>
+              <p class="font-display font-bold text-sm text-charcoal">Pengguna ANTRE</p>
+              <span class="inline-block px-2 py-0.5 rounded-full bg-mint-aqua text-teal-deep text-[10px] font-bold mt-0.5">Member ANTRE</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-mint-soft rounded-2xl p-3.5 border border-teal-deep/10">
+              <p class="text-[10px] text-charcoal-light font-semibold">ANTRE Points</p>
+              <p class="font-display font-extrabold text-xl text-teal-deep mt-0.5">${appState.points} pts</p>
+            </div>
+            <div class="bg-blush-soft/60 rounded-2xl p-3.5 border border-blush-mist">
+              <p class="text-[10px] text-charcoal-light font-semibold">Riwayat antrean</p>
+              <p class="font-display font-extrabold text-xl text-charcoal mt-0.5">${appState.historyCount} antrean</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-teal-deep/10 divide-y divide-slate-100">
+            <div class="p-3.5 flex items-center justify-between">
+              <p class="text-xs font-semibold text-charcoal">Notifikasi antrean</p>
+              <button type="button" onclick="appToggleNotif()" class="w-11 h-6 rounded-full transition-colors p-0.5 ${appState.notifEnabled ? 'bg-teal-deep' : 'bg-slate-300'}">
+                <span class="block w-5 h-5 rounded-full bg-white shadow transform transition-transform ${appState.notifEnabled ? 'translate-x-5' : 'translate-x-0'}"></span>
+              </button>
+            </div>
+            <button type="button" onclick="showToast('Pusat Bantuan ANTRE: hubungi hello@antre.id')" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-mint-soft/50 transition-colors">
+              <p class="text-xs font-semibold text-charcoal">Bantuan &amp; informasi</p>
+              <span class="text-charcoal-light text-sm">&rsaquo;</span>
+            </button>
+          </div>
+        `;
+      } else if (appState.screen === 8) {
+        el.innerHTML = `
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="appGoTo(1)" class="text-xs font-semibold text-teal-deep inline-flex items-center gap-1">&larr; Kembali</button>
+            <button type="button" onclick="appGoTo(2)" class="text-[11px] font-semibold text-charcoal-light hover:text-teal-deep">Cari manual</button>
+          </div>
+          <div class="rounded-3xl bg-slate-900/95 p-5 text-white relative overflow-hidden flex flex-col items-center justify-center min-h-[330px] shadow-inner">
+            <!-- Success Flash Overlay -->
+            <div id="qrSuccessOverlay" class="opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0 bg-teal-deep/95 z-30 flex flex-col items-center justify-center gap-3 p-4 text-center">
+              <span class="w-14 h-14 rounded-full bg-mint-aqua text-teal-deep flex items-center justify-center shadow-lg">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              </span>
+              <p class="font-display font-bold text-base">QR Terdeteksi!</p>
+              <p class="text-xs text-mint-aqua">Kopitera — Restoran &amp; Kafe</p>
+            </div>
+
+            <!-- Viewfinder Frame with Glowing Soft Mint / Deep Teal Corners -->
+            <div class="w-48 h-48 relative flex items-center justify-center">
+              <span class="w-8 h-8 border-t-4 border-l-4 border-mint-aqua rounded-tl-2xl absolute top-0 left-0 shadow-[0_0_12px_rgba(209,242,237,0.65)]"></span>
+              <span class="w-8 h-8 border-t-4 border-r-4 border-mint-aqua rounded-tr-2xl absolute top-0 right-0 shadow-[0_0_12px_rgba(209,242,237,0.65)]"></span>
+              <span class="w-8 h-8 border-b-4 border-l-4 border-teal-light rounded-bl-2xl absolute bottom-0 left-0 shadow-[0_0_12px_rgba(20,184,166,0.65)]"></span>
+              <span class="w-8 h-8 border-b-4 border-r-4 border-teal-light rounded-br-2xl absolute bottom-0 right-0 shadow-[0_0_12px_rgba(20,184,166,0.65)]"></span>
+
+              <!-- Animated Horizontal Laser Scan Line -->
+              <div class="qr-laser-line absolute left-3 right-3 top-4 h-0.5 bg-mint-aqua shadow-[0_0_14px_3px_rgba(209,242,237,0.85)] z-20"></div>
+
+              <!-- Subtle Centered ANTRE Logo Mark -->
+              <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-mint-aqua/85">
+                <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M33 13 L18 42 C16 46 19 50 23.5 47.5 L34.5 34.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M28.5 34.5 L34.5 34.5 L34.5 40.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M33 13 L38 22" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M44.5 35 L50 47.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M42 20 L44.3 25.7 L50 28 L44.3 30.3 L42 36 L39.7 30.3 L34 28 L39.7 25.7 Z" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+
+            <p class="mt-6 text-xs text-mint-aqua/90 text-center max-w-[220px] leading-relaxed">
+              Point your camera at the merchant's ANTRE QR code
+            </p>
+          </div>
+          <button type="button" onclick="appSimulateQrScan()" class="w-full py-3 rounded-full bg-teal-deep text-white font-semibold text-xs shadow hover:bg-teal-dark transition-all">
+            Simulate QR Scan
+          </button>
+          <p class="text-[10px] text-center text-charcoal-light">Otomatis mendeteksi <strong>Kopitera — Restoran &amp; Kafe</strong> lalu membuka Konfirmasi Antrean.</p>
+        `;
+      }
+    }
+
+    // Initialize prototype on load
+    renderApp();
+    updateStepGuide(1);
+    updateBottomTabs(1);
+
+    // =========================================================
+    // HERO 3D SMARTPHONE AUTO-PLAYING 5-STAGE SEQUENCE
+    // =========================================================
+    const heroPhoneZone = document.getElementById('heroPhoneZone');
+    const heroPhoneStage = document.getElementById('heroPhoneStage');
+    const heroContactShadow = document.getElementById('heroContactShadow');
+    const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let heroStage = 0;
+    let heroPaused = heroReducedMotion;
+    let heroHoverPaused = false;
+    let heroInterval = null;
+
+    function applyHeroStage(stage) {
+      heroStage = stage;
+
+      const island = document.getElementById('heroDynamicIsland');
+      const islandDot = document.getElementById('heroIslandDot');
+      const islandText = document.getElementById('heroIslandText');
+      const notif = document.getElementById('heroNotifToast');
+      const modePill = document.getElementById('heroQueueModePill');
+      const ticketCard = document.getElementById('heroTicketCard');
+      const ticketSubtitle = document.getElementById('heroTicketSubtitle');
+      const ticketLabel = document.getElementById('heroTicketLabel');
+      const ticketNumber = document.getElementById('heroTicketNumber');
+      const etaText = document.getElementById('heroEtaText');
+      const aheadText = document.getElementById('heroAheadText');
+      const servingText = document.getElementById('heroServingText');
+      const progressBar = document.getElementById('heroProgressBar');
+      const ftPill = document.getElementById('heroFastTrackPill');
+      const ftIcon = document.getElementById('heroFtIcon');
+      const ftMeta = document.getElementById('heroFtMeta');
+      const ftAction = document.getElementById('heroFtAction');
+      const deal = document.getElementById('heroNearbyDeal');
+      const floatingEta = document.getElementById('heroFloatingEta');
+
+      // Update stage progress dots
+      document.querySelectorAll('.hero-dot').forEach((dot, idx) => {
+        if (idx === stage) {
+          dot.className = 'hero-dot w-5 h-1.5 rounded-full bg-teal-deep transition-all';
+        } else {
+          dot.className = 'hero-dot w-1.5 h-1.5 rounded-full bg-teal-deep/25 transition-all';
+        }
+      });
+
+      // Reset shared visual states
+      island.style.width = '96px';
+      islandDot.style.opacity = '0';
+      islandText.style.opacity = '0';
+      notif.classList.add('opacity-0', '-translate-y-4');
+      notif.classList.remove('opacity-100', 'translate-y-0');
+
+      modePill.textContent = 'Regular';
+      modePill.className = 'px-2.5 py-1 rounded-full bg-mint-aqua text-teal-deep text-[10px] font-bold stage-spring';
+      ticketCard.className = 'stage-spring bg-gradient-to-br from-teal-deep to-teal-brand text-white rounded-3xl p-4 shadow-md relative overflow-hidden';
+      ticketSubtitle.textContent = 'Kafe · Regular Queue';
+      ticketLabel.textContent = 'Queue Number';
+      ticketNumber.textContent = 'A-14';
+      ftPill.className = 'stage-spring flex items-center justify-between bg-white border border-teal-deep/15 rounded-2xl p-3';
+      ftIcon.className = 'w-8 h-8 rounded-xl bg-mint-aqua text-teal-deep flex items-center justify-center stage-spring';
+      ftMeta.textContent = '2 slots left · Skip ahead';
+      ftAction.textContent = 'Switch';
+      ftAction.className = 'px-2.5 py-1 rounded-full bg-mint-soft text-teal-deep text-[10px] font-bold';
+      deal.className = 'stage-spring bg-blush-soft/85 border border-blush-mist rounded-2xl p-3 flex items-center gap-3 opacity-50 translate-y-2 mt-auto';
+
+      if (stage === 0) {
+        // Stage 1: Queue number pops in
+        etaText.textContent = '~12 min';
+        aheadText.textContent = '4 ahead';
+        servingText.textContent = 'Now serving: A-10';
+        progressBar.style.width = '32%';
+        floatingEta.textContent = 'Live ETA · 12 min';
+        ticketNumber.style.transform = 'scale(1.06)';
+        setTimeout(() => { ticketNumber.style.transform = 'scale(1)'; }, 260);
+      } else if (stage === 1) {
+        // Stage 2: Live progress bar fills & ETA counts down
+        etaText.textContent = '~5 min';
+        aheadText.textContent = '2 ahead';
+        servingText.textContent = 'Now serving: A-12';
+        progressBar.style.width = '72%';
+        floatingEta.textContent = 'Live ETA · 5 min';
+      } else if (stage === 2) {
+        // Stage 3: Smart notification toast drops from Dynamic Island
+        island.style.width = '136px';
+        islandDot.style.opacity = '1';
+        islandText.style.opacity = '1';
+        notif.classList.remove('opacity-0', '-translate-y-4');
+        notif.classList.add('opacity-100', 'translate-y-0');
+        etaText.textContent = '~5 min';
+        aheadText.textContent = '2 ahead';
+        servingText.textContent = 'Now serving: A-12';
+        progressBar.style.width = '76%';
+        floatingEta.textContent = 'Live ETA · 5 min';
+      } else if (stage === 3) {
+        // Stage 4: Fast Track priority view highlights
+        modePill.textContent = 'Priority';
+        modePill.className = 'px-2.5 py-1 rounded-full bg-blush-mist text-charcoal text-[10px] font-bold stage-spring';
+        ticketCard.className = 'stage-spring bg-gradient-to-br from-[#0A5E5E] via-teal-deep to-[#0D9488] text-white rounded-3xl p-4 shadow-lg ring-2 ring-blush-mist/80 relative overflow-hidden';
+        ticketSubtitle.textContent = 'Priority Ticket · 2 slots left';
+        ticketLabel.textContent = 'Fast Track Ticket';
+        ticketNumber.textContent = 'FT-02';
+        etaText.textContent = '~2 min';
+        aheadText.textContent = '1 ahead';
+        servingText.textContent = 'Priority lane active';
+        progressBar.style.width = '90%';
+        ftPill.className = 'stage-spring flex items-center justify-between bg-mint-soft border-2 border-teal-deep rounded-2xl p-3 shadow-sm';
+        ftIcon.className = 'w-8 h-8 rounded-xl bg-teal-deep text-white flex items-center justify-center stage-spring';
+        ftMeta.textContent = 'Priority enabled · ~2 min';
+        ftAction.textContent = 'Active';
+        ftAction.className = 'px-2.5 py-1 rounded-full bg-teal-deep text-white text-[10px] font-bold';
+        floatingEta.textContent = 'Fast Track · 2 min';
+      } else if (stage === 4) {
+        // Stage 5: Nearby Deals mini card slides up
+        etaText.textContent = '~5 min';
+        aheadText.textContent = '2 ahead';
+        servingText.textContent = 'Now serving: A-12';
+        progressBar.style.width = '76%';
+        deal.className = 'stage-spring bg-blush-soft border-2 border-blush-mist rounded-2xl p-3 flex items-center gap-3 opacity-100 translate-y-0 shadow-md mt-auto';
+        floatingEta.textContent = 'Nearby Deal · 15% Off';
+      }
+    }
+
+    function setHeroStage(idx) {
+      applyHeroStage(idx);
+    }
+
+    function startHeroLoop() {
+      clearInterval(heroInterval);
+      if (heroPaused || heroHoverPaused) return;
+      heroInterval = setInterval(() => {
+        applyHeroStage((heroStage + 1) % 5);
+      }, 2100);
+    }
+
+    function syncHeroPausedUI() {
+      const paused = heroPaused || heroHoverPaused;
+      heroPhoneStage.classList.toggle('is-paused', paused);
+      heroContactShadow.classList.toggle('is-paused', paused);
+      heroPhoneZone.classList.toggle('is-paused', paused);
+      document.getElementById('heroTogglePlayText').textContent = heroPaused ? 'Play' : 'Pause';
+    }
+
+    function toggleHeroAutoPlay() {
+      heroPaused = !heroPaused;
+      syncHeroPausedUI();
+      startHeroLoop();
+    }
+
+    function replayHeroSequence() {
+      heroPaused = false;
+      applyHeroStage(0);
+      syncHeroPausedUI();
+      startHeroLoop();
+    }
+
+    // Smooth cursor-reactive 3D tilt on desktop + hover pause
+    heroPhoneZone.addEventListener('mouseenter', () => {
+      heroHoverPaused = true;
+      syncHeroPausedUI();
+      startHeroLoop();
+    });
+
+    heroPhoneZone.addEventListener('mouseleave', () => {
+      heroHoverPaused = false;
+      heroPhoneStage.style.transform = '';
+      syncHeroPausedUI();
+      startHeroLoop();
+    });
+
+    heroPhoneZone.addEventListener('mousemove', (e) => {
+      if (heroReducedMotion || window.innerWidth < 1024) return;
+      const rect = heroPhoneZone.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroPhoneStage.style.transform = `translateY(-8px) rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`;
+    });
+
+    applyHeroStage(0);
+    syncHeroPausedUI();
+    startHeroLoop();
+  </script>
+</body>
+</html>
